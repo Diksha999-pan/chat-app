@@ -16,19 +16,6 @@ import type {
 } from "convex/server";
 import type { GenericId } from "convex/values";
 import schema from "../schema.js";
-import { AnyDataModel } from "convex/server";
-import type { GenericId } from "convex/values";
-
-/**
- * No `schema.ts` file found!
- *
- * This generated code has permissive types like `Doc = any` because
- * Convex doesn't know your schema. If you'd like more type safety, see
- * https://docs.convex.dev/using/schemas for instructions on how to add a
- * schema file.
- *
- * After you change a schema, rerun codegen with `npx convex dev`.
- */
 
 /**
  * The names of all of your Convex tables.
@@ -44,12 +31,6 @@ export type Doc<TableName extends TableNames> = DocumentByName<
   DataModel,
   TableName
 >;
-export type TableNames = string;
-
-/**
- * The type of a document stored in Convex.
- */
-export type Doc = any;
 
 /**
  * An identifier for a document in Convex.
@@ -65,8 +46,6 @@ export type Doc = any;
  * @typeParam TableName - A string literal type of the table name (like "users").
  */
 export type Id<TableName extends TableNames | SystemTableNames> =
- */
-export type Id<TableName extends TableNames = TableNames> =
   GenericId<TableName>;
 
 /**
@@ -79,4 +58,3 @@ export type Id<TableName extends TableNames = TableNames> =
  * `mutationGeneric` to make them type-safe.
  */
 export type DataModel = DataModelFromSchemaDefinition<typeof schema>;
-export type DataModel = AnyDataModel;

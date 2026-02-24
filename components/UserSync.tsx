@@ -17,14 +17,15 @@ export function UserSync() {
       `${user.firstName || ""} ${user.lastName || ""}`.trim() ||
       user.emailAddresses[0]?.emailAddress ||
       "Anonymous";
-
-    upsertUser({
-      clerkId: user.id,
-      name,
-      email: user.emailAddresses[0]?.emailAddress || "",
-      imageUrl: user.imageUrl || undefined,
-    }).catch(console.error);
-  }, [isLoaded, user, upsertUser]);
-
+  
+  upsertUser({
+  clerkId: user.id,
+  name: user.fullName || "",
+  email: user.primaryEmailAddress?.emailAddress || "",
+  imageUrl: user.imageUrl || "",
+  isOnline: true,
+  lastSeen: Date.now(),
+})
+  });
   return null;
 }
